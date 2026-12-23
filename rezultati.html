@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .kaste {
+      max-width: 400px;
+      margin: 30px auto;
+      padding: 20px;
+      border: 1px solid white;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="kaste">
+    <h2>Jūsu rezultāts</h2>
+    <p id="teksts">Tests vēl nav izpildīts.</p>
+	<a href="projekts.prog.html" target="_top" class="btn">Uz sākumu</a>
+  </div>
+
+  <script>
+    let rezultats = localStorage.getItem("punkti");
+
+    if (rezultats != null) {
+      document.getElementById("teksts").innerText = "Pareizās atbildes: " + rezultats + " no 15";
+    }
+  </script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <title>CSN tests</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 24px;
+      background-color: white;
+      color: black;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    
+    iframe {
+      display: block
+      width: 100%;
+      height: 700px;
+      border: none;
+    }
+
+   
+    .cat {
+      position: fixed;
+      bottom: 10px;
+      right: 15px;
+      width: 160px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="sakums">
+    <h1>CSN tests</h1>
+    <a href="projekts2lapa.html" target="logs" class="btn" onclick="paslept()">sākt tests</a>
+    <a href="rezultati.html" target="logs" class="btn" onclick="paslept()">rezultāti</a>
+  </div>
+
+  <iframe name="logs"></iframe>
+
+  <img src="cat.png" class="cat" alt="cat">
+
+  <script>
+    function paslept() {
+      document.getElementById("sakums").style.display = "none";
+    }
+  </script>
+
+</body>
+
+</html>
+

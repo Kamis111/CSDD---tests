@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .jautajums {
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    .atbilde {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      background-color: #222;
+      color: white;
+      border: 1px solid #555;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .atbilde:hover {
+      background-color: #444;
+    }
+
+    img {
+      max-width: 100%;
+      max-height: 220px;
+      margin: 10px 0;
+    }
+	.pareizi { background-color: green !important; }
+    .nepareizi { background-color: red !important; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Taimeris -->
+  <p id="laiks">15:00</p>
+
+  
+  <div id="q1" class="jautajums">
+    <h2>1. jautājums</h2>
+    <img src="bilde1.jpg" alt="1. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(true, 'q1', 'q2')">A) Bīstami pagriezieni:1. pa kreisi</button>
+    <button class="atbilde" onclick="atbildet(false, 'q1', 'q2')">B) Bīstami pagriezieni:1. pa labi</button>
+    <button class="atbilde" onclick="atbildet(false, 'q1', 'q2')">C) Zigzag ceļš</button>
+  </div>
+
+  
+  <div id="q2" class="jautajums" style="display: none;">
+    <h2>2. jautājums</h2>
+    <img src="bilde2.jpg" alt="2. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(false, 'q2', 'q3')">A) Atļauts braukt visiem transportlīdzekļiem tikai taisni </button>
+    <button class="atbilde" onclick="atbildet(true, 'q2', 'q3')">B) Josla pasažieru sabiedriskajiem transportlīdzekļiem</button>
+    <button class="atbilde" onclick="atbildet(false, 'q2', 'q3')">C) Joslu kur autobuss braudz tikai taisni</button>
+  </div>
+
+  
+  <div id="q3" class="jautajums" style="display: none;">
+    <h2>3. jautājums</h2>
+    <img src="bilde3.jpg" alt="3. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(false, 'q3', 'q4')">A) Ciema sākums</button>
+    <button class="atbilde" onclick="atbildet(false, 'q3', 'q4')">B) Pilsētas sākums</button>
+    <button class="atbilde" onclick="atbildet(true, 'q3', 'q4')">C) Apdzīvotas vietas sākums</button>
+  </div>
+
+  
+  <div id="q4" class="jautajums" style="display: none;">
+    <h2>4. jautājums</h2>
+    <img src="bilde4.jpg" alt="4. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(false, 'q4', 'q5')">A) Pēc viena apdzen</button>
+    <button class="atbilde" onclick="atbildet(true, 'q4', 'q5')">B) Rāvējslēdzēja pricips</button>
+    <button class="atbilde" onclick="atbildet(false, 'q4', 'q5')">C) Ceļa sašaurinājums</button>
+  </div>
+
+  
+  <div id="q5" class="jautajums" style="display: none;">
+    <h2>5. jautājums</h2>
+    <img src="bilde5.jpg" alt="5. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(true, 'q5', 'q6')">A) Maiņvirziena satiksme</button>
+    <button class="atbilde" onclick="atbildet(false, 'q5', 'q6')">B)Divpusējs ceļš</button>
+    <button class="atbilde" onclick="atbildet(false, 'q5', 'q6')">C) Ātrgaitas ceļš</button>
+  </div>
+
+  
+  <div id="q6" class="jautajums" style="display: none;">
+    <h2>6. jautājums</h2>
+    <img src="bilde6.jpg" alt="6. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(false, 'q6', 'q7')">A) Slidens segums</button>
+    <button class="atbilde" onclick="atbildet(true, 'q6', 'q7')">B) Mitrs segums</button>
+    <button class="atbilde" onclick="atbildet(false, 'q6', 'q7')">C) Līst lietus</button>
+  </div>
+
+  
+  <div id="q7" class="jautajums" style="display: none;">
+    <h2>7. jautājums</h2>
+    <img src="bilde7.jpg" alt="7. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(false, 'q7', 'q8')">A) Galvenā ceļa beigas</button>
+    <button class="atbilde" onclick="atbildet(true, 'q7', 'q8')">B) Galvenais ceļš</button>
+    <button class="atbilde" onclick="atbildet(false, 'q7', 'q8')">C) Iebraukt aizliegts</button>
+  </div>
+
+ 
+  <div id="q8" class="jautajums" style="display: none;">
+    <h2>8. jautājums</h2>
+    <img src="bilde8.jpg" alt="8. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(true, 'q8', 'q9')">A) Iebraukt aizliegts</button>
+    <button class="atbilde" onclick="atbildet(false, 'q8', 'q9')">B) Braukt aizliegts</button>
+    <button class="atbilde" onclick="atbildet(false, 'q8', 'q9')">C) Stāvēt aizliegts</button>
+  </div>
+
+  
+  <div id="q9" class="jautajums" style="display: none;">
+    <h2>9. jautājums</h2>
+    <img src="bilde9.jpg" alt="9. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(false, 'q9', 'q10')">A) Apbraukt pa kreiso pusi</button>
+    <button class="atbilde" onclick="atbildet(true, 'q9', 'q10')">B) Tālāka braukšana aizliegta</button>
+    <button class="atbilde" onclick="atbildet(false, 'q9', 'q10')">C) Apbraukt pa labo pusi</button>
+  </div>
+
+  
+  <div id="q10" class="jautajums" style="display: none;">
+    <h2>10. jautājums</h2>
+    <img src="bilde10.jpg" alt="10. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(false, 'q10', 'q11')">A) Brauc tur nezin kur</button>
+    <button class="atbilde" onclick="atbildet(true, 'q10', 'q11')">B) Braukšanas shēma</button>
+    <button class="atbilde" onclick="atbildet(false, 'q10', 'q11')">C) Apļveida kustība</button>
+  </div>
+
+  
+  <div id="q11" class="jautajums" style="display: none;">
+    <h2>11. jautājums</h2>
+    <img src="bilde11.jpg" alt="11. zīme">
+    <p> Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(true, 'q11', 'q12')">A) Šķērsļa apbraukšanas virziens</button>
+    <button class="atbilde" onclick="atbildet(false, 'q11', 'q12')">B)Joslu apvienojums</button>
+    <button class="atbilde" onclick="atbildet(false, 'q11', 'q12')">C) Pagrieziens pa labi</button>
+  </div>
+
+  
+  <div id="q12" class="jautajums" style="display: none;">
+    <h2>12. jautājums</h2>
+    <img src="bilde12.jpg" alt="12. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(false, 'q12', 'q13')">A) Minimālais ātrums 40</button>
+    <button class="atbilde" onclick="atbildet(true, 'q12', 'q13')">B) Zona : 40</button>
+    <button class="atbilde" onclick="atbildet(false, 'q12', 'q13')">C) Zonas : 40 beigas</button>
+  </div>
+
+  
+  <div id="q13" class="jautajums" style="display: none;">
+    <h2>13. jautājums</h2>
+    <img src="bilde13.jpg" alt="13. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(false, 'q13', 'q14')">A) Tikai gājēju ceļš</button>
+    <button class="atbilde" onclick="atbildet(false, 'q13', 'q14')">B) Cēļs pa kuru nedrīkst braukt uz velosipēda</button>
+    <button class="atbilde" onclick="atbildet(true, 'q13', 'q14')">C)Kopīgs gājēju un velosipēdu ceļš</button>
+  </div>
+
+  
+  <div id="q14" class="jautajums" style="display: none;">
+    <h2>14. jautājums</h2>
+    <img src="bilde14.jpg" alt="14. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(false, 'q14', 'q15')">A) Polocija</button>
+    <button class="atbilde" onclick="atbildet(true, 'q14', 'q15')">B)Tālak braukt aizlegts</button>
+    <button class="atbilde" onclick="atbildet(false, 'q14', 'q15')">C)Uzmanīgi jābrauc</button>
+  </div>
+
+  
+  <div id="q15" class="jautajums" style="display: none;">
+    <h2>15. jautājums</h2>
+    <img src="bilde15.jpg" alt="15. zīme">
+    <p>Ko nozīme šī zime?</p>
+    <button class="atbilde" onclick="atbildet(false, 'q15', 'beigas')">A) Ierobēžojumi stājās spēka</button>
+    <button class="atbilde" onclick="atbildet(false, 'q15', 'beigas')">B) Tālak nedrīkst braukt</button>
+    <button class="atbilde" onclick="atbildet(true, 'q15', 'beigas')">C) Visi ierobežojumi beidzās</button>
+  </div>
+
+    <script>
+    let punkti = 0;
+    let min = 15;
+    let sek = 0;
+
+    setInterval(function() {
+      if (sek == 0) {
+        min = min - 1;
+        sek = 59;
+      } else {
+        sek = sek - 1;
+      }
+
+      document.getElementById("laiks").innerText = min + ":" + sek;
+
+      if (min == 0 && sek == 0) {
+        localStorage.setItem("punkti", punkti);
+        window.location.href = "rezultati.html";
+      }
+    }, 1000); 
+
+    function atbildet(pareizi, tagadId, nakamaisId) {
+  let poga = event.target; // atmiņa (tas kas atceras kura poga uzspiesta)
+  // krāso pogas 
+  if (pareizi == true) {
+    punkti = punkti + 1;
+    poga.classList.add("pareizi");
+  } else {
+    poga.classList.add("nepareizi");
+  }
+
+  // pauze (pēc kuras iekraso un maina jautājumus)
+  setTimeout(function() {
+    if (nakamaisId == "beigas") {
+      localStorage.setItem("punkti", punkti);
+      window.location.href = "rezultati.html";
+    } else {
+      document.getElementById(tagadId).style.display = "none";
+      document.getElementById(nakamaisId).style.display = "block";
+    }
+  }, 1000);
+}
+
+  </script>
+
+
+
